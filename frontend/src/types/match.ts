@@ -30,7 +30,16 @@ export interface MatchResponse {
         requiredMin: number | null; requiredMax: number | null;
         fullTimeYears: number; freelanceYears: number; message: string
     };
+    aiComplete: boolean;
     skillEvidence: { skill: string; usedInExperience: boolean }[];
     atsChecks: { label: string; passed: boolean; detail: string }[];
     rewrites: Rewrite[];
+}
+
+export interface MatchAiResponse {
+    jobTitle: string;
+    dealbreakers: MatchResponse["dealbreakers"];
+    experienceFit: MatchResponse["experienceFit"];
+    rewrites: Rewrite[];
+    available: boolean;
 }

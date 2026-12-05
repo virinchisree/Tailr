@@ -17,7 +17,8 @@ public record MatchResponse(
         ExperienceFit experienceFit,
         List<SkillEvidence> skillEvidence,
         List<AtsCheck> atsChecks,
-        List<Rewrite> rewrites) {
+        List<Rewrite> rewrites,
+        boolean aiComplete) {
     public enum Verdict {
         STRONG, PARTIAL, STRETCH
     }
@@ -35,8 +36,12 @@ public record MatchResponse(
     public record Dealbreaker(String label, CheckStatus status, String detail) {
     }
 
-    public record ExperienceFit(Integer requiredMin, Integer requiredMax,
-            int fullTimeYears, int freelanceYears, String message) {
+    public record ExperienceFit(
+            Integer requiredMin, // null = the job doesn't say
+            Integer requiredMax, // null = no upper limit ("3+ years")
+            double fullTimeYears, // 4.5, not rounded
+            double freelanceYears,
+            String message) {
     }
 
     public record SkillEvidence(String skill, boolean usedInExperience) {

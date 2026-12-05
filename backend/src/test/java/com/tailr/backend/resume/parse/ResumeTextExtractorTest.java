@@ -60,4 +60,16 @@ class ResumeTextExtractorTest {
             return out.toByteArray();
         }
     }
+
+    @Test
+    void turnsWordSymbolBulletsIntoNormalBullets() {
+        String text = ResumeTextExtractor.normalize("Experience\n\uF0B7\tBuilt REST APIs\n● Reduced query time\n");
+        assertThat(text).isEqualTo("Experience\n• Built REST APIs\n• Reduced query time");
+    }
+
+    @Test
+    void handlesBulletOperatorWithZeroWidthSpace() {
+        String text = ResumeTextExtractor.normalize("Experience\n\u2219\u200B Design and ship web apps\n");
+        assertThat(text).isEqualTo("Experience\n• Design and ship web apps");
+    }
 }

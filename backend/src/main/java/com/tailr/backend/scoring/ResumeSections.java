@@ -18,7 +18,8 @@ public final class ResumeSections {
         HEADINGS.put(Section.SKILLS,
                 Pattern.compile("(technical |key |core )?skills|technologies|tech stack|skills (&|and) tools"));
         HEADINGS.put(Section.EDUCATION, Pattern.compile("education|academics?"));
-        HEADINGS.put(Section.SUMMARY, Pattern.compile("(professional )?summary|profile|about me|objective"));
+        HEADINGS.put(Section.SUMMARY, Pattern.compile(
+                "(professional |profile |career )?summary|(career )?objective|(professional )?profile|about me"));
         HEADINGS.put(Section.OTHER, Pattern.compile("certifications?|achievements|awards|languages|interests|hobbies"));
     }
 
@@ -57,6 +58,10 @@ public final class ResumeSections {
         return parts.getOrDefault(section, "");
     }
 
+    public boolean has(Section section) {
+        return !get(section).isBlank();
+    }
+
     /** Where a skill counts as actually used: jobs and projects. */
     public String workText() {
         return get(Section.EXPERIENCE) + "\n" + get(Section.PROJECTS);
@@ -68,5 +73,12 @@ public final class ResumeSections {
                 return entry.getKey();
         }
         return null;
+    }
+
+    public static Section headingOf(String line) {
+        int colon = line.indexOf(':');
+        String head = (colon >= 0 ? line.substring(0, colon) : line)
+                .replaceAll("^[\\s\\-•*▪●]+", "").strip().toLowerCase();
+        return head.length() <= 40 ? headingFor(head) : null;
     }
 }

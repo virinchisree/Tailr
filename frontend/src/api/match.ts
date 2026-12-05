@@ -1,4 +1,4 @@
-import type { MatchRequest, MatchResponse } from "../types/match";
+import type { MatchRequest, MatchResponse, MatchAiResponse } from "../types/match";
 import { ApiError, request } from "./client";
 
 function assertMatchShape(result: MatchResponse): MatchResponse {
@@ -31,3 +31,9 @@ export interface CachedMatch {
     result: MatchResponse;
     jobDescription: string;
 }
+
+export function analyzeAi(input: MatchRequest, signal?: AbortSignal): Promise<MatchAiResponse> {
+    return request<MatchAiResponse>('/match/ai', { method: 'POST', json: input, signal });
+}
+
+export const aiKey = (checkId: string) => ['match-ai', checkId] as const;

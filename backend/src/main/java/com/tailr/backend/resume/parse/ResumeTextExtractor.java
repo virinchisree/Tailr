@@ -39,6 +39,7 @@ public class ResumeTextExtractor {
         }
 
         String text = normalize(raw);
+        text = TextCleanup.apply(text);
         if (wordCount(text) < MIN_WORDS) {
             throw new ResumeParseException(
                     "We couldn't read text from this file. If it's a scanned PDF, paste the text instead.");

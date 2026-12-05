@@ -2,6 +2,8 @@ package com.tailr.backend.ai;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import java.util.List;
+
 import org.junit.jupiter.api.Test;
 
 import com.tailr.backend.scoring.SkillCatalog;
@@ -68,5 +70,19 @@ class RewriteGuardTest {
                 "Worked on the team's internal admin dashboard",
                 "Built [feature] for the team's internal admin dashboard, used by [number of people]")))
                 .isEmpty();
+    }
+
+    @Test
+    void findsBulletThatThePdfSplitAcrossLines() {
+        String resume = "Experience\n- Built REST APIs in Java for the order service,\nhandling 50,000 orders a day\n";
+        var ai = new AiAnalysis("Dev", new AiAnalysis.Experience(0, 0, 0, 0), List.of(), List.of(
+                new AiAnalysis.Rewrite(
+                        "Built REST APIs in Java for the order service, handling 50,000 orders a day",
+                        "Built Java REST APIs for the order service, handling 50,000 orders a day", "")));
+
+        var cleaned = AiOutputCleaner.clean(ai, resume);
+
+        assertThat(cleaned.rewrites()).hasSize(1);
+        assertThat(resume).contains(cleaned.rewrites().get(0).original());
     }
 }

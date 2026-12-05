@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.RequestPart;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 
+import com.tailr.backend.match.dto.MatchAiResponse;
 import com.tailr.backend.match.dto.MatchRequest;
 import com.tailr.backend.match.dto.MatchResponse;
 import com.tailr.backend.resume.parse.ResumeParseException;
@@ -49,5 +50,11 @@ public class MatchController {
         }
         String resumeText = extractor.extract(file.getBytes());
         return matchService.analyze(new MatchRequest(resumeText, jobDescription));
+    }
+
+    // POST /api/match/ai (the slow part; called by the results page after it opens)
+    @PostMapping(value = "/ai")
+    public MatchAiResponse matchAi(@Valid @RequestBody MatchRequest request) {
+        return matchService.analyzeAi(request);
     }
 }

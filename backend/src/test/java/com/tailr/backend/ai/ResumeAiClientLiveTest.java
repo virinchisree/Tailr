@@ -34,7 +34,7 @@ class ResumeAiClientLiveTest {
 
     System.out.println("Title:        " + result.jobTitle());
     System.out.println("Experience:   " + result.experience());
-    result.dealBreakers().forEach(d -> System.out.println("Dealbreaker:  " + d));
+    result.dealbreakers().forEach(d -> System.out.println("Dealbreaker:  " + d));
     result.rewrites().forEach(r -> System.out.println(
         "\nBEFORE: " + r.original() + "\nAFTER:  " + r.suggestion() + "\nGUARD: "
             + guard.problem(r).map(p -> "REJECTED (" + p + ")").orElse("kept")));

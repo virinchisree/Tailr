@@ -22,6 +22,17 @@
     color: var(--text-2);
 }
 
+.notice {
+    margin-bottom: 24px;
+    padding: 12px 16px;
+    background: var(--warn-bg);
+    color: var(--warn);
+    border: 1px solid rgba(161, 92, 7, 0.2);
+    border-radius: var(--radius);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
 .grid {
     display: grid;
     grid-template-columns: 300px minmax(0, 1fr);
@@ -112,4 +123,24 @@
     .side {
         position: static;
     }
+}
+
+.pendingCard {
+    min-height: 120px;
+    display: flex;
+    flex-direction: column;
+}
+
+.pendingBody {
+    flex: 1;
+    display: flex;
+    align-items: center;
+}
+
+.pending {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--text-2);
+    font-size: 14.5px;
 }

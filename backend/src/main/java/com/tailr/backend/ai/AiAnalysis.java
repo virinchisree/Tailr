@@ -7,7 +7,7 @@ import com.fasterxml.jackson.annotation.JsonPropertyDescription;
 public record AiAnalysis(
         @JsonPropertyDescription("Job title from the job description, as written") String jobTitle,
         Experience experience,
-        List<Dealbreaker> dealBreakers,
+        List<Dealbreaker> dealbreakers,
         List<Rewrite> rewrites) {
 
     public record Experience(
